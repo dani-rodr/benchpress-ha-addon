@@ -1,5 +1,5 @@
 name: Benchpress Notify
-version: "0.1.0"
+version: "0.1.1"
 slug: benchpress-notify
 description: Polls Benchpress (benchpress.g2i.ai) and pushes run results, reviews and queue countdowns to your phone.
 url: "https://github.com/dani-rodr/benchpress-ha-addon"

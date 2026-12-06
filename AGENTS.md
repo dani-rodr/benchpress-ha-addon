@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repo.
 
 ## What this is
 
-A Home Assistant add-on (C#, .NET 11) that polls the Benchpress REST API and pushes notifications through HA.
+A Home Assistant add-on (C#, .NET 10) that polls the Benchpress REST API and pushes notifications through HA.
 It is a port of `~/ai-gemini-code-quality/scripts/bp-notify.py`. When behaviour is unclear, that script and
 `~/ai-gemini-code-quality/NOTIFICATIONS.md` are the reference. User-facing docs are in `README.md` and `DOCS.md`
 (the add-on's Documentation tab).
@@ -26,6 +26,8 @@ It is a port of `~/ai-gemini-code-quality/scripts/bp-notify.py`. When behaviour 
   reviewer names, tokens or the full options in a push or a log line.
 - **Token rotation**: a refresh token dies when used. Save the rotated token before using the new access token
   (`AccessTokens.RefreshAsync`). Never use the same token in two places.
+- **Stay on .NET 10** until the HA host's VM CPU type is x86-64-v2 or newer. .NET 11 requires x86-64-v2, and the
+  user's HA OS VM (KVM, `kvm64` CPU) is v1: the .NET 11 SDK segfaulted (exit 139) while HA built the image.
 - **Trimming**: the binary is published trimmed (`PublishTrimmed`), and reflection-based JSON is off. New JSON types
   need a `[JsonSerializable]` entry in the right `JsonSerializerContext`. `TreatWarningsAsErrors` is on, so trim
   warnings (IL2026 and similar) fail the build.

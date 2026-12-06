@@ -84,13 +84,15 @@ public sealed record AddonOptions
 
     private AddonOptions Normalized()
     {
+        // Keys missing from options.json can come back null (despite the initializers): treat them as defaults.
         var d = new AddonOptions();
         return this with
         {
-            BenchpressClientId = BenchpressClientId.Trim(),
-            BenchpressRefreshToken = BenchpressRefreshToken.Trim(),
-            ProjectId = ProjectId.Trim(),
-            NotifyService = NotifyService.Trim().Replace("notify.", "", StringComparison.Ordinal),
+            BenchpressClientId = BenchpressClientId?.Trim() ?? "",
+            BenchpressRefreshToken = BenchpressRefreshToken?.Trim() ?? "",
+            ProjectId = ProjectId?.Trim() ?? "",
+            NotifyService = NotifyService?.Trim().Replace("notify.", "", StringComparison.Ordinal) ?? "",
+            LogLevel = string.IsNullOrWhiteSpace(LogLevel) ? d.LogLevel : LogLevel.Trim(),
             PollIntervalSeconds = Math.Clamp(PollIntervalSeconds, 60, 3600),
             TitlePrefix = string.IsNullOrWhiteSpace(TitlePrefix) ? d.TitlePrefix : TitlePrefix.Trim(),
             NotificationGroup = string.IsNullOrWhiteSpace(NotificationGroup) ? d.NotificationGroup : NotificationGroup.Trim(),

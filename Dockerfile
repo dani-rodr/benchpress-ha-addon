@@ -1,7 +1,7 @@
 ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.22
 
 # Stage 1: build a trimmed, self-contained single-file binary for the add-on's architecture.
-FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 ARG BUILD_ARCH=amd64
 WORKDIR /src
 COPY Directory.Build.props ./

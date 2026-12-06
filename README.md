@@ -13,7 +13,7 @@ Home Assistant server and pushes the events that matter to your phone through th
   queue position and start ETA, then a running timer with done counts, plus *Benchpress* and *Dismiss* buttons.
 - **Catch-up**: if the add-on was down for 2 h or more, the backlog arrives as one summary push.
 
-It is a C# (.NET 11) port of `scripts/bp-notify.py` from the `ai-gemini-code-quality` workspace, and replaces it.
+It is a C# (.NET 10) port of `scripts/bp-notify.py` from the `ai-gemini-code-quality` workspace, and replaces it.
 It sends the same tags, wording and payloads, so the phone behaves the same.
 
 Privacy: pushes contain only task slugs, statuses and counts. They never contain ticket text, comment bodies,
@@ -53,7 +53,7 @@ flowchart LR
 
 ## Development
 
-All tooling goes through mise (`mise.toml` pins .NET 11):
+All tooling goes through mise (`mise.toml` pins .NET 10 LTS):
 
 | Task | What it does |
 |---|---|
