@@ -1,0 +1,34 @@
+[tools]
+dotnet = "11"
+
+[env]
+DOTNET_CLI_TELEMETRY_OPTOUT = "1"
+DOTNET_NOLOGO = "1"
+
+[tasks.build]
+description = "Build the solution"
+run = "dotnet build BenchpressNotify.slnx"
+
+[tasks.test]
+description = "Run unit tests"
+run = "dotnet test --solution BenchpressNotify.slnx"
+
+[tasks.format]
+description = "Format the code"
+run = "dotnet format BenchpressNotify.slnx"
+
+[tasks.publish]
+description = "Publish the trimmed single-file binary for linux-musl-x64 into ./publish"
+run = "dotnet publish src/BenchpressNotify -c Release -r linux-musl-x64 -o publish"
+
+[tasks.auth]
+description = "Sign in to Benchpress once (new OAuth client) and print the values to paste into the add-on options"
+run = "dotnet run --project src/BenchpressNotify -- auth"
+
+[tasks.once]
+description = "One poll against real Benchpress using env vars (BP_CLIENT_ID, BP_REFRESH_TOKEN, ...); prints, never pushes"
+run = "dotnet run --project src/BenchpressNotify -- once"
+
+[tasks.docker]
+description = "Build the add-on image for amd64 the way Home Assistant does"
+run = "docker build --build-arg BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.22 --build-arg BUILD_ARCH=amd64 -t benchpress-notify:dev ."

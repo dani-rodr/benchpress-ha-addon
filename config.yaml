@@ -1,0 +1,33 @@
+name: Benchpress Notify
+version: "0.1.0"
+slug: benchpress-notify
+description: Polls Benchpress (benchpress.g2i.ai) and pushes run results, reviews and queue countdowns to your phone.
+url: "https://github.com/dani-rodr/benchpress-ha-addon"
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+homeassistant_api: true
+options:
+  benchpress_client_id: ""
+  benchpress_refresh_token: ""
+  project_id: ""
+  notify_service: ""
+  poll_interval_seconds: 180
+  title_prefix: CQ
+  notification_group: claude-cq
+  click_action: "app://com.anthropic.claude"
+  live_countdown: true
+  log_level: info
+schema:
+  benchpress_client_id: str
+  benchpress_refresh_token: password
+  project_id: str
+  notify_service: str
+  poll_interval_seconds: int(60,3600)
+  title_prefix: str
+  notification_group: str
+  click_action: str
+  live_countdown: bool
+  log_level: list(debug|info|warning|error)

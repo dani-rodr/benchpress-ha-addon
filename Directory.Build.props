@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keep in step with `version` in config.yaml (a unit test checks it). -->
+    <Version>0.1.0</Version>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

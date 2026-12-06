@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+data/
+TestResults/
+*.local.json
+.env*
+.vs/
+.idea/
+*.user

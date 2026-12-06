@@ -1,0 +1,31 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: Build
+        run: mise run build
+      - name: Test
+        run: mise run test
+      - name: Check the s6 run script
+        run: |
+          bash -n rootfs/etc/services.d/benchpress_notify/run
+          grep -q 'exec /app/BenchpressNotify run' rootfs/etc/services.d/benchpress_notify/run
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: unit
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build add-on image (amd64)
+        run: docker build --build-arg BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.22 --build-arg BUILD_ARCH=amd64 -t benchpress-notify:test .
+      - name: Binary runs
+        run: docker run --rm --entrypoint /app/BenchpressNotify benchpress-notify:test help
